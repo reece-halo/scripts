@@ -1,7 +1,7 @@
 import { load } from "cheerio";
 import FormData from "form-data";
 import https from "https";
-import { logger, apiCaller, getAccessToken } from "./util.js";
+import { logger, apiCaller, getAccessToken } from "../util.js";
 
 // process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 const haloOrigin = {
@@ -224,7 +224,7 @@ async function updateHtmlWithNewImages(htmlString) {
     return modifiedHtml;
 }
 
-async function getNewSrc(url) {
+async function getNewSrc(url, accessToken) {
     try {
         const urlObj = new URL(url);
 
@@ -272,7 +272,7 @@ function postFormData(url, form) {
             method: 'POST',
             headers: {
                 ...form.getHeaders(),
-                "Authorization": `Bearer ${haloDestination.accessToken}`
+                "Authorization": `Bearer ${accessToken}`
             }
         };
 
